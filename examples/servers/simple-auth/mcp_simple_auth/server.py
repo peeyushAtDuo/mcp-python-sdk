@@ -40,7 +40,7 @@ class ResourceServerSettings(BaseSettings):
     # No user endpoint needed - we get user data from token introspection
 
     # MCP settings
-    mcp_scope: str = "user"
+    mcp_scope: str = "openid"
 
     # RFC 8707 resource validation
     oauth_strict: bool = False
@@ -143,7 +143,7 @@ def main(port: int, auth_server: str, transport: Literal["sse", "streamable-http
             port=port,
             server_url=AnyHttpUrl(server_url),
             auth_server_url=auth_server_url,
-            auth_server_introspection_endpoint=f"{auth_server}/introspect",
+            auth_server_introspection_endpoint=f"{auth_server}/token_introspection",
             oauth_strict=oauth_strict,
         )
     except ValueError as e:
