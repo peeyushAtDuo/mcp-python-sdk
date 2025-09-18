@@ -940,7 +940,7 @@ class FastMCP(Generic[LifespanResultT]):
             from mcp.shared.auth import ProtectedResourceMetadata
 
             protected_resource_metadata = ProtectedResourceMetadata(
-                resource=self.settings.auth.resource_server_url,
+                resource=AnyHttpUrl(self.settings.auth.resource_server_url.__str__() + "mcp"),
                 authorization_servers=[self.settings.auth.issuer_url],
                 scopes_supported=self.settings.auth.required_scopes,
             )
